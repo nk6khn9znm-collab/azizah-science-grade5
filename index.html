@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الاختبارات والمراجعة - أ. عزيزة العجلان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --gold: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 76, 129, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.22);
+    }
+
+    .teacher-badge span.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .student-info-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .student-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 10px; }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* نافذة تسجيل الطالب وقائمة الأوائل عند الدخول */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--border);
+    }
+
+    .login-card h2 {
+      color: var(--primary-dark);
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* قائمة الأوائل */
+    .leaderboard-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .leaderboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .leaderboard-header h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leaderboard-table th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: var(--surface-soft);
+    }
+
+    .rank-1 { background: #fef3c7; color: #b45309; }
+    .rank-2 { background: #e2e8f0; color: #334155; }
+    .rank-3 { background: #ffedd5; color: #c2410c; }
+
+    /* خانات الوحدات الثلاث */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.22s ease;
+    }
+
+    .unit-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .unit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .unit-code {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .unit-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .unit-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .unit-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .unit-actions .btn-review {
+      grid-column: span 2;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .unit-actions .btn-review:hover {
+      background: #e2e8f0;
+    }
+
+    /* منطقة الاختبار أو المراجعة الشاملة */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .workspace.active { display: block; }
+
+    .workspace-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-label:hover {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .review-card {
+      background: #f8fafc;
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .review-card h4 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .result-banner {
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      padding: 18px;
+      border-radius: 16px;
+      margin-top: 18px;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .unit-actions { grid-template-columns: 1fr; }
+      .unit-actions .btn-review { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي مع اسم المعلمة في الزاوية -->
+  <header>
+    <div class="header-inner">
+      <div class="teacher-badge">
+        <span class="dot"></span>
+        <span>أ. عزيزة العجلان</span>
+      </div>
+
+      <div class="student-info-bar" id="headerStudentBar">
+        <span class="student-pill" id="displayStudentName">الطالب: ---</span>
+        <span class="student-pill" id="displayStudentClass">الفصل: ---</span>
+        <button class="btn btn-outline btn-sm" onclick="openLoginModal()">تغيير الاسم / الفصل</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- نافذة الدخول: تطلب الاسم والفصل أولاً -->
+  <div class="login-overlay" id="loginModal">
+    <div class="login-card">
+      <h2>أهلاً بك في المنصة التعليمية</h2>
+      <p class="sub">فضلاً اكتب اسمك والفصل الدراسي للبدء واستعراض قائمة الأوائل.</p>
+
+      <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+        <div class="form-group">
+          <label for="studentNameInput">الاسم الثلاثي</label>
+          <input type="text" id="studentNameInput" class="form-control" placeholder="مثال: سارة محمد العتيبي" required />
+        </div>
+        <div class="form-group">
+          <label for="studentClassInput">الفصل</label>
+          <input type="text" id="studentClassInput" class="form-control" placeholder="مثال: خامس / 1" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+          دخول وعرض قائمة الأوائل
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- قائمة الأوائل: تظهر فوراً عند الدخول وكتابة الاسم -->
+    <section class="leaderboard-box" id="leaderboardSection">
+      <div class="leaderboard-header">
+        <h3>🏆 قائمة الأوائل في الاختبارات</h3>
+        <button class="btn btn-outline btn-sm" onclick="resetLeaderboard()">إعادة ضبط القائمة</button>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>المركز</th>
+              <th>اسم الطالب</th>
+              <th>الفصل</th>
+              <th>الاختبار</th>
+              <th>الدرجة</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- الخانات الثلاث للوحدات -->
+    <section class="units-grid" id="unitsGrid"></section>
+
+    <!-- مساحة عرض الاختبار أو المراجعة الشاملة -->
+    <section class="workspace" id="workspace">
+      <div class="workspace-head">
+        <div>
+          <span class="unit-code" id="wsUnitBadge"></span>
+          <h2 id="wsTitle" style="margin-top: 6px; font-size: 1.3rem;"></h2>
+        </div>
+        <button class="btn btn-outline" onclick="closeWorkspace()">العودة للوحدات</button>
+      </div>
+      <div id="wsContent"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // بيانات الوحدات الثلاث، المراجعة الشاملة، والاختبارات الثلاثة لكل وحدة
+    // عدّل النصوص والأسئلة هنا لتناسب منهجك ومادتك الدراسية
+    // =========================================================================
+    const UNITS_DATA = [
+      {
+        id: "u1",
+        code: "UNIT 01",
+        name: "الوحدة الأولى: أساسيات المادة والقياس",
+        summary: "تغطي الدروس الرئيسية للوحدة الأولى واختبار الوحدة الشامل.",
+        reviews: [
+          {
+            topic: "الدرس الأول: خصائص المادة وحالاتها",
+            points: "المادة كل ما له كتلة ويشغل حيزاً. تتغير حالتها (صلبة، سائلة، غازية) باكتساب الحرارة أو فقدانها."
+          },
+          {
+            topic: "الدرس الثاني: أدوات القياس والوحدات",
+            points: "نستخدم الميزان لقياس الكتلة، والمخبار المدرج لقياس حجم السوائل، والوحدات المعيارية لضمان دقة النتائج."
+          },
+          {
+            topic: "مراجعة اختبار الوحدة الأولى",
+            points: "ركّز على التمييز بين التغير الفيزيائي والتغير الكيميائي، وكيفية قراءة التدريج بدقة."
+          }
+        ],
+        quizzes: [
+          {
+            title: "الاختبار الأول (الدرس الأول)",
+            questions: [
+              {
+                q: "أي من التالي يُعد مثالاً على حالة المادة السائلة؟",
+                options: ["مكعب ثلج", "الماء في كأس", "بخار الماء", "قطعة حديد"],
+                answer: 1
+              },
+              {
+                q: "تتحول المادة من الحالة السائلة إلى الغازية عند:",
+                options: ["التبريد الشديد", "اكتساب حرارة كافية", "زيادة الكثافة فقط", "عدم تغير الحرارة"],
+                answer: 1
+              }
+            ]
+          },
+          {
+            title: "الاختبار الثاني (الدرس الثاني والقياس)",
+            questions: [
+              {
+                q: "الأداة الأنسب لقياس حجم سائل بدقة في المختبر هي:",
+                options: ["المسطرة المترية", "المخبار المدرج", "الميزان ذو الكفتين", "الترمومتر"],
+                answer: 1
+              },
+              {
+                q: "الكتلة هي مقدار ما يحتويه الجسم من:",
+                options: ["حرارة", "مادة", "حجم", "ضغط"],
+                answer: 1
+              }
+            ]
+          },
+          {
+            title: "الاختبار الثالث (اختبار الوحدة الشامل)",
+            questions: [
+              {
+                q: "انصهار الجليد يُعد تغيراً فيزيائياً لأن:",
+                options: ["ينتج مادة جديدة", "لا يغير هوية المادة الأصلية", "يصاحبه اشتعال دائماً", "يفقد كتلته بالكامل"],
+                answer: 1
+              },
+              {
+                q: "أي خاصية تساعدنا على التمييز بين المواد المختلفة؟",
+                options: ["الخصائص الفيزيائية والكيميائية", "مكان وجودها فقط", "اسم مكتشفها", "لون الغلاف"],
+                answer: 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u2",
+        code: "UNIT 02",
+        name: "الوحدة الثانية: الطاقة والحركة والقوى",
+        summary: "تشمل مفاهيم الطاقة، أنواع القوى، وحركة الأجسام واختبار الوحدة.",
+        reviews: [
+          {
+            topic: "الدرس الأول: أشكال الطاقة وتحولاتها",
+            points: "الطاقة هي القدرة على بذل شغل أو إحداث تغيير، وتتحول من شكل لآخر مثل الحركية والحرارية والكهربائية."
+          },
+          {
+            topic: "الدرس الثاني: القوة والحركة والاحتكاك",
+            points: "القوة سحب أو دفع تغير حركة الجسم أو اتجاهه، والاحتكاك قوة تعاكس حركة الأجسام المتلامسة."
+          },
+          {
+            topic: "مراجعة اختبار الوحدة الثانية",
+            points: "انتبه لتأثير القوى المتزنة وغير المتزنة على سرعة الجسم واتجاه حركته."
+          }
+        ],
+        quizzes: [
+          {
+            title: "الاختبار الأول (الطاقة وتحولاتها)",
+            questions: [
+              {
+                q: "في المصباح الكهربائي تتحول الطاقة الكهربائية إلى طاقة:",
+                options: ["ضوئية وحرارية", "كيميائية فقط", "نووية", "مغناطيسية فقط"],
+                answer: 0
+              },
+              {
+                q: "الجسم المتحرك يمتلك طاقة:",
+                options: ["كامنة فقط", "حركية", "لا يمتلك طاقة", "صوتية دائماً"],
+                answer: 1
+              }
+            ]
+          },
+          {
+            title: "الاختبار الثاني (القوى والاحتكاك)",
+            questions: [
+              {
+                q: "القوة التي تبطئ حركة كرة تتدحرج على العشب هي:",
+                options: ["الجاذبية", "الاحتكاك", "الطفو", "المغناطيسية"],
+                answer: 1
+              },
+              {
+                q: "تُعرف القوة بأنها:",
+                options: ["عملية دفع أو سحب", "مسافة مقطوعة", "زمن الحركة", "كتلة الجسم"],
+                answer: 0
+              }
+            ]
+          },
+          {
+            title: "الاختبار الثالث (اختبار الوحدة الشامل)",
+            questions: [
+              {
+                q: "إذا أثرت قوتان متساويتان في المقدار ومتعاكستان في الاتجاه على جسم فإن محصلتهما:",
+                options: ["تساوي صفراً", "تتضاعف", "تزيد السرعة", "تغير الكتلة"],
+                answer: 0
+              },
+              {
+                q: "أي سطح يسبب احتكاكاً أقل لكرة متدحرجة؟",
+                options: ["الورق الخشن", "الزجاج الأملس", "الحصى", "العشب"],
+                answer: 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "u3",
+        code: "UNIT 03",
+        name: "الوحدة الثالثة: الأرض والفضاء والبيئة",
+        summary: "تتناول طبقات الأرض، موارد البيئة، والظواهر الفلكية واختبار الوحدة.",
+        reviews: [
+          {
+            topic: "الدرس الأول: مكونات سطح الأرض والموارد",
+            points: "تنقسم الموارد إلى متجددة وغير متجددة، والمحافظة عليها تضمن استدامتها للأجيال القادمة."
+          },
+          {
+            topic: "الدرس الثاني: الشمس والأرض والقمر",
+            points: "دوران الأرض حول محورها يسبب الليل والنهار، ودورانها حول الشمس مع ميل محورها يسبب الفصول."
+          },
+          {
+            topic: "مراجعة اختبار الوحدة الثالثة",
+            points: "فرّق بين الموارد المتجددة وغير المتجددة، وراجع أسباب تعاقب الليل والنهار."
+          }
+        ],
+        quizzes: [
+          {
+            title: "الاختبار الأول (موارد البيئة)",
+            questions: [
+              {
+                q: "أي من الموارد التالية يُعد مورداً متجدداً؟",
+                options: ["النفط", "الفحم الحجري", "الطاقة الشمسية", "الغاز الطبيعي"],
+                answer: 2
+              },
+              {
+                q: "الترشيد في استهلاك الماء والكهرباء يُعد من طرق:",
+                options: ["استنزاف الموارد", "حماية البيئة", "زيادة التلوث", "إهدار الطاقة"],
+                answer: 1
+              }
+            ]
+          },
+          {
+            title: "الاختبار الثاني (الأرض والفضاء)",
+            questions: [
+              {
+                q: "ينتج تعاقب الليل والنهار عن دوران الأرض حول:",
+                options: ["محورها", "القمر", "النجوم البعيدة", "المجرات"],
+                answer: 0
+              },
+              {
+                q: "يستغرق دوران الأرض دورة كاملة حول محورها تقريباً:",
+                options: ["24 ساعة", "30 يوماً", "365 يوماً", "ساعة واحدة"],
+                answer: 0
+              }
+            ]
+          },
+          {
+            title: "الاختبار الثالث (اختبار الوحدة الشامل)",
+            questions: [
+              {
+                q: "تُعد إعادة التدوير خطوة مهمة لأنها:",
+                options: ["تقلل النفايات وتوفر المواد الخام", "تزيد من قطع الأشجار", "تلوث الهواء", "توقف الإنتاج"],
+                answer: 0
+              },
+              {
+                q: "النجم الأقرب إلى كوكب الأرض هو:",
+                options: ["الشمس", "القمر", "المريخ", "زحل"],
+                answer: 0
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      student: "aziza_platform_student_v1",
+      leaderboard: "aziza_platform_leaderboard_v1"
+    };
+
+    const DEFAULT_LEADERBOARD = [
+      { name: "جود عبدالله السبيعي", className: "خامس / 1", exam: "الوحدة 1 - الاختبار 3", scoreText: "2 / 2 (100%)", percent: 100 },
+      { name: "ريماس فهد الدوسري", className: "خامس / 2", exam: "الوحدة 2 - الاختبار 2", scoreText: "2 / 2 (100%)", percent: 100 },
+      { name: "لمى خالد القحطاني", className: "خامس / 1", exam: "الوحدة 3 - الاختبار 1", scoreText: "1 / 2 (50%)", percent: 50 }
+    ];
+
+    let currentStudent = null;
+
+    function getLeaderboard() {
+      const raw = localStorage.getItem(STORAGE_KEYS.leaderboard);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(DEFAULT_LEADERBOARD));
+        return [...DEFAULT_LEADERBOARD];
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_LEADERBOARD];
+      }
+    }
+
+    function saveLeaderboard(list) {
+      list.sort((a, b) => b.percent - a.percent);
+      localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(list.slice(0, 15)));
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById("leaderboardBody");
+      const list = getLeaderboard();
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد نتائج مسجلة بعد.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, idx) => {
+        const rankClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "";
+        return `
+          <tr>
+            <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td>${escapeHtml(item.className)}</td>
+            <td>${escapeHtml(item.exam)}</td>
+            <td><strong>${escapeHtml(item.scoreText)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function resetLeaderboard() {
+      localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify([]));
+      renderLeaderboard();
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginModal").classList.remove("hidden");
+      if (currentStudent) {
+        document.getElementById("studentNameInput").value = currentStudent.name;
+        document.getElementById("studentClassInput").value = currentStudent.className;
+      }
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById("studentNameInput").value.trim();
+      const className = document.getElementById("studentClassInput").value.trim();
+      if (!name || !className) return;
+
+      currentStudent = { name, className };
+      localStorage.setItem(STORAGE_KEYS.student, JSON.stringify(currentStudent));
+      updateStudentHeader();
+      document.getElementById("loginModal").classList.add("hidden");
+      renderLeaderboard();
+    }
+
+    function updateStudentHeader() {
+      if (!currentStudent) return;
+      document.getElementById("displayStudentName").textContent = `الطالب: ${currentStudent.name}`;
+      document.getElementById("displayStudentClass").textContent = `الفصل: ${currentStudent.className}`;
+    }
+
+    function renderUnits() {
+      const grid = document.getElementById("unitsGrid");
+      grid.innerHTML = UNITS_DATA.map((unit, uIdx) => `
+        <article class="unit-card">
+          <div>
+            <div class="unit-top">
+              <span class="unit-code">${escapeHtml(unit.code)}</span>
+              <span style="font-size:0.82rem; color:var(--muted); font-weight:700;">3 اختبارات + مراجعة</span>
+            </div>
+            <h3 class="unit-title">${escapeHtml(unit.name)}</h3>
+            <p class="unit-desc">${escapeHtml(unit.summary)}</p>
+          </div>
+
+          <div class="unit-actions">
+            <button class="btn btn-primary btn-sm" onclick="startQuiz(${uIdx}, 0)">الاختبار 1</button>
+            <button class="btn btn-primary btn-sm" onclick="startQuiz(${uIdx}, 1)">الاختبار 2</button>
+            <button class="btn btn-accent btn-sm" style="grid-column: span 2;" onclick="startQuiz(${uIdx}, 2)">الاختبار 3 (اختبار الوحدة)</button>
+            <button class="btn btn-review btn-sm" onclick="openReview(${uIdx})">📖 مراجعة شاملة للوحدة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openReview(unitIndex) {
+      const unit = UNITS_DATA[unitIndex];
+      const ws = document.getElementById("workspace");
+      document.getElementById("wsUnitBadge").textContent = unit.code;
+      document.getElementById("wsTitle").textContent = `مراجعة شاملة — ${unit.name}`;
+
+      document.getElementById("wsContent").innerHTML = unit.reviews.map(item => `
+        <div class="review-card">
+          <h4>${escapeHtml(item.topic)}</h4>
+          <p>${escapeHtml(item.points)}</p>
+        </div>
+      `).join("");
+
+      ws.classList.add("active");
+      ws.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function startQuiz(unitIndex, quizIndex) {
+      if (!currentStudent) {
+        openLoginModal();
+        return;
+      }
+
+      const unit = UNITS_DATA[unitIndex];
+      const quiz = unit.quizzes[quizIndex];
+      const ws = document.getElementById("workspace");
+
+      document.getElementById("wsUnitBadge").textContent = `${unit.code} • ${quiz.title}`;
+      document.getElementById("wsTitle").textContent = `${unit.name} — ${quiz.title}`;
+
+      const questionsHtml = quiz.questions.map((qItem, qIdx) => `
+        <div class="question-box">
+          <div class="question-text">${qIdx + 1}. ${escapeHtml(qItem.q)}</div>
+          ${qItem.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}" required />
+              <span>${escapeHtml(opt)}</span>
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+
+      document.getElementById("wsContent").innerHTML = `
+        <form onsubmit="submitQuiz(event, ${unitIndex}, ${quizIndex})">
+          ${questionsHtml}
+          <button type="submit" class="btn btn-primary" style="padding:12px 24px;">تسليم وحساب الدرجة</button>
+          <div id="quizResultBox"></div>
+        </form>
+      `;
+
+      ws.classList.add("active");
+      ws.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function submitQuiz(event, unitIndex, quizIndex) {
+      event.preventDefault();
+      const unit = UNITS_DATA[unitIndex];
+      const quiz = unit.quizzes[quizIndex];
+      let correctCount = 0;
+
+      quiz.questions.forEach((qItem, qIdx) => {
+        const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+        if (selected && Number(selected.value) === qItem.answer) {
+          correctCount++;
+        }
+      });
+
+      const total = quiz.questions.length;
+      const percent = Math.round((correctCount / total) * 100);
+      const scoreText = `${correctCount} / ${total} (${percent}%)`;
+
+      const list = getLeaderboard();
+      list.push({
+        name: currentStudent.name,
+        className: currentStudent.className,
+        exam: `${unit.code} - ${quiz.title}`,
+        scoreText,
+        percent
+      });
+      saveLeaderboard(list);
+      renderLeaderboard();
+
+      document.getElementById("quizResultBox").innerHTML = `
+        <div class="result-banner">
+          أحسنت يا ${escapeHtml(currentStudent.name)}! درجتك في (${escapeHtml(quiz.title)}) هي: ${escapeHtml(scoreText)} — وتم تحديث قائمة الأوائل.
+        </div>
+      `;
+    }
+
+    function closeWorkspace() {
+      document.getElementById("workspace").classList.remove("active");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // تهيئة الصفحة عند التحميل
+    (function init() {
+      renderUnits();
+      renderLeaderboard();
+
+      const savedStudent = localStorage.getItem(STORAGE_KEYS.student);
+      if (savedStudent) {
+        try {
+          currentStudent = JSON.parse(savedStudent);
+          updateStudentHeader();
+          document.getElementById("loginModal").classList.add("hidden");
+        } catch {
+          openLoginModal();
+        }
+      } else {
+        openLoginModal();
+      }
+    })();
+  </script>
+</body>
+</html>
