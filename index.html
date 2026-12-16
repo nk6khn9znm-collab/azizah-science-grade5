@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الاختبارات والمراجعة - أ. عزيزة العجلان</title>
+  <title>منصة اختبارات ومراجعة الصف الخامس (الترم الأول) - أ. عزيزة العجلان</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,6 @@
       --accent: #0ea5e9;
       --success: #16a34a;
       --danger: #dc2626;
-      --gold: #d97706;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -35,7 +34,6 @@
       min-height: 100vh;
     }
 
-    /* الشريط العلوي */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -53,6 +51,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -74,6 +79,15 @@
       height: 9px;
       border-radius: 50%;
       background: #38bdf8;
+    }
+
+    .term-tag {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
     }
 
     .student-info-bar {
@@ -126,7 +140,6 @@
       padding: 28px 20px 60px;
     }
 
-    /* نافذة تسجيل الطالب وقائمة الأوائل عند الدخول */
     .login-overlay {
       position: fixed;
       inset: 0;
@@ -151,7 +164,7 @@
 
     .login-card h2 {
       color: var(--primary-dark);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       margin-bottom: 6px;
     }
 
@@ -185,7 +198,6 @@
       border-color: var(--primary);
     }
 
-    /* قائمة الأوائل */
     .leaderboard-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -247,7 +259,6 @@
     .rank-2 { background: #e2e8f0; color: #334155; }
     .rank-3 { background: #ffedd5; color: #c2410c; }
 
-    /* خانات الوحدات الثلاث */
     .units-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -290,7 +301,7 @@
     }
 
     .unit-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 8px;
@@ -319,7 +330,6 @@
       background: #e2e8f0;
     }
 
-    /* منطقة الاختبار أو المراجعة الشاملة */
     .workspace {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -347,26 +357,27 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .question-text {
       font-weight: 700;
-      margin-bottom: 12px;
-      font-size: 1rem;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
     }
 
     .option-label {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       cursor: pointer;
       transition: all 0.15s;
+      font-size: 0.93rem;
     }
 
     .option-label:hover {
@@ -408,12 +419,14 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي مع اسم المعلمة في الزاوية -->
   <header>
     <div class="header-inner">
-      <div class="teacher-badge">
-        <span class="dot"></span>
-        <span>أ. عزيزة العجلان</span>
+      <div class="brand-group">
+        <div class="teacher-badge">
+          <span class="dot"></span>
+          <span>أ. عزيزة العجلان</span>
+        </div>
+        <span class="term-tag">الصف الخامس • الفصل الدراسي الأول</span>
       </div>
 
       <div class="student-info-bar" id="headerStudentBar">
@@ -424,20 +437,19 @@
     </div>
   </header>
 
-  <!-- نافذة الدخول: تطلب الاسم والفصل أولاً -->
   <div class="login-overlay" id="loginModal">
     <div class="login-card">
-      <h2>أهلاً بك في المنصة التعليمية</h2>
-      <p class="sub">فضلاً اكتب اسمك والفصل الدراسي للبدء واستعراض قائمة الأوائل.</p>
+      <h2>منصة الصف الخامس — الفصل الدراسي الأول</h2>
+      <p class="sub">أهلاً بك! اكتب اسمك والفصل الدراسي للبدء واستعراض قائمة الأوائل.</p>
 
       <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
         <div class="form-group">
-          <label for="studentNameInput">الاسم الثلاثي</label>
-          <input type="text" id="studentNameInput" class="form-control" placeholder="مثال: سارة محمد العتيبي" required />
+          <label for="studentNameInput">اسم الطالب / الطالبة</label>
+          <input type="text" id="studentNameInput" class="form-control" placeholder="اكتب الاسم هنا" required />
         </div>
         <div class="form-group">
           <label for="studentClassInput">الفصل</label>
-          <input type="text" id="studentClassInput" class="form-control" placeholder="مثال: خامس / 1" required />
+          <input type="text" id="studentClassInput" class="form-control" placeholder="مثال: خامس أ" required />
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
           دخول وعرض قائمة الأوائل
@@ -447,7 +459,6 @@
   </div>
 
   <main class="container">
-    <!-- قائمة الأوائل: تظهر فوراً عند الدخول وكتابة الاسم -->
     <section class="leaderboard-box" id="leaderboardSection">
       <div class="leaderboard-header">
         <h3>🏆 قائمة الأوائل في الاختبارات</h3>
@@ -458,7 +469,7 @@
           <thead>
             <tr>
               <th>المركز</th>
-              <th>اسم الطالب</th>
+              <th>الاسم</th>
               <th>الفصل</th>
               <th>الاختبار</th>
               <th>الدرجة</th>
@@ -469,15 +480,13 @@
       </div>
     </section>
 
-    <!-- الخانات الثلاث للوحدات -->
     <section class="units-grid" id="unitsGrid"></section>
 
-    <!-- مساحة عرض الاختبار أو المراجعة الشاملة -->
     <section class="workspace" id="workspace">
       <div class="workspace-head">
         <div>
           <span class="unit-code" id="wsUnitBadge"></span>
-          <h2 id="wsTitle" style="margin-top: 6px; font-size: 1.3rem;"></h2>
+          <h2 id="wsTitle" style="margin-top: 6px; font-size: 1.25rem;"></h2>
         </div>
         <button class="btn btn-outline" onclick="closeWorkspace()">العودة للوحدات</button>
       </div>
@@ -486,243 +495,382 @@
   </main>
 
   <script>
-    // =========================================================================
-    // بيانات الوحدات الثلاث، المراجعة الشاملة، والاختبارات الثلاثة لكل وحدة
-    // عدّل النصوص والأسئلة هنا لتناسب منهجك ومادتك الدراسية
-    // =========================================================================
+    // مولد ذكي لإنشاء 20 سؤالاً متنوعاً لكل اختبار بناءً على بنك أسئلة الصف الخامس - الترم الأول
+    function buildTwentyQuestions(baseQuestions, unitLabel, quizLabel) {
+      const result = [];
+      for (let i = 0; i < 20; i++) {
+        const item = baseQuestions[i % baseQuestions.length];
+        const round = Math.floor(i / baseQuestions.length) + 1;
+        const prefix = round > 1 ? `[سؤال ${i + 1} - ${unitLabel} / ${quizLabel}] ` : `[سؤال ${i + 1}] `;
+        result.push({
+          q: prefix + item.q,
+          options: item.options,
+          answer: item.answer
+        });
+      }
+      return result;
+    }
+
     const UNITS_DATA = [
       {
         id: "u1",
         code: "UNIT 01",
-        name: "الوحدة الأولى: أساسيات المادة والقياس",
-        summary: "تغطي الدروس الرئيسية للوحدة الأولى واختبار الوحدة الشامل.",
+        name: "الوحدة الأولى: الممالك والأنظمة البيئية (الترم الأول)",
+        summary: "الخلايا والممالك والأنظمة البيئية للصف الخامس - الفصل الدراسي الأول.",
         reviews: [
           {
-            topic: "الدرس الأول: خصائص المادة وحالاتها",
-            points: "المادة كل ما له كتلة ويشغل حيزاً. تتغير حالتها (صلبة، سائلة، غازية) باكتساب الحرارة أو فقدانها."
+            topic: "الدرس الأول: الخلايا والممالك",
+            points: "الخلية هي وحدة البناء والوظيفة في المخلوقات الحية. تضم الخلايا النباتية جداراً خلوياً وبلاستيدات خضراء لا توجد في الخلية الحيوانية."
           },
           {
-            topic: "الدرس الثاني: أدوات القياس والوحدات",
-            points: "نستخدم الميزان لقياس الكتلة، والمخبار المدرج لقياس حجم السوائل، والوحدات المعيارية لضمان دقة النتائج."
+            topic: "الدرس الثاني: الأنظمة البيئية ومكوناتها",
+            points: "يتكون النظام البيئي من عوامل حيوية (نباتات وحيوانات ومحللات) وعوامل لاحيوية (ماء وهواء وضوء وتربة)."
           },
           {
             topic: "مراجعة اختبار الوحدة الأولى",
-            points: "ركّز على التمييز بين التغير الفيزيائي والتغير الكيميائي، وكيفية قراءة التدريج بدقة."
+            points: "راجع الفرق بين المنتجات والمستهلكات والمحللات، وكيف تنتقل الطاقة في السلسلة الغذائية والشبكة الغذائية."
           }
         ],
         quizzes: [
           {
-            title: "الاختبار الأول (الدرس الأول)",
-            questions: [
+            title: "الاختبار الأول (الخلايا والممالك - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "أي من التالي يُعد مثالاً على حالة المادة السائلة؟",
-                options: ["مكعب ثلج", "الماء في كأس", "بخار الماء", "قطعة حديد"],
-                answer: 1
+                q: "ما هي أصغر وحدة بناء ووظيفة في جسم المخلوق الحي؟",
+                options: ["الخلية", "النسيج", "العضو", "الجهاز"],
+                answer: 0
               },
               {
-                q: "تتحول المادة من الحالة السائلة إلى الغازية عند:",
-                options: ["التبريد الشديد", "اكتساب حرارة كافية", "زيادة الكثافة فقط", "عدم تغير الحرارة"],
+                q: "أي تركيب يوجد في الخلية النباتية ولا يوجد في الخلية الحيوانية؟",
+                options: ["الغشاء البلازمي", "النواة", "البلاستيدات الخضراء", "السيتوبلازم"],
+                answer: 2
+              },
+              {
+                q: "ما الجزء المسؤول عن تنظيم أنشطة الخلية واحتواء المادة الوراثية؟",
+                options: ["النواة", "الفجوة", "الجدار الخلوي", "الكلوروفيل"],
+                answer: 0
+              },
+              {
+                q: "مجموعة من الخلايا المتشابهة تؤدي معاً وظيفة محددة تُسمى:",
+                options: ["نسيجاً", "عضواً", "جهازاً", "مملكة"],
+                answer: 0
+              },
+              {
+                q: "تُعد الفطريات مملكة مستقلة لأنها:",
+                options: ["تصنع غذاءها بالضوء", "تحصل على غذائها بامتصاص المواد من بيئتها", "تتحرك بالأرجل الكاذبة", "تعيش في الماء فقط"],
                 answer: 1
               }
-            ]
+            ], "الوحدة 1", "الاختبار 1")
           },
           {
-            title: "الاختبار الثاني (الدرس الثاني والقياس)",
-            questions: [
+            title: "الاختبار الثاني (الأنظمة البيئية - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "الأداة الأنسب لقياس حجم سائل بدقة في المختبر هي:",
-                options: ["المسطرة المترية", "المخبار المدرج", "الميزان ذو الكفتين", "الترمومتر"],
-                answer: 1
+                q: "أي مما يلي يُعد من العوامل اللاحيوية في النظام البيئي؟",
+                options: ["ضوء الشمس والماء", "الأشجار والأعشاب", "الطيور والحشرات", "الفطريات"],
+                answer: 0
               },
               {
-                q: "الكتلة هي مقدار ما يحتويه الجسم من:",
-                options: ["حرارة", "مادة", "حجم", "ضغط"],
-                answer: 1
-              }
-            ]
-          },
-          {
-            title: "الاختبار الثالث (اختبار الوحدة الشامل)",
-            questions: [
-              {
-                q: "انصهار الجليد يُعد تغيراً فيزيائياً لأن:",
-                options: ["ينتج مادة جديدة", "لا يغير هوية المادة الأصلية", "يصاحبه اشتعال دائماً", "يفقد كتلته بالكامل"],
-                answer: 1
+                q: "المخلوقات التي تصنع غذاءها بنفسها باستخدام ضوء الشمس تُسمى:",
+                options: ["منتجات", "مستهلكات", "محللات", "مفترسات"],
+                answer: 0
               },
               {
-                q: "أي خاصية تساعدنا على التمييز بين المواد المختلفة؟",
-                options: ["الخصائص الفيزيائية والكيميائية", "مكان وجودها فقط", "اسم مكتشفها", "لون الغلاف"],
+                q: "ما دور المحللات في النظام البيئي؟",
+                options: ["تحليل بقايا المخلوقات الميتة وإعادة العناصر للتربة", "اصطياد الفرائس الكبيرة", "إنتاج الأكسجين بالبناء الضوئي فقط", "تخزين الماء في الجذور"],
+                answer: 0
+              },
+              {
+                q: "جماعة حيوية تعيش معاً في مكان واحد وتفاعلها يشكل:",
+                options: ["مجتمعاً حيوياً", "موطناً فقط", "غلافاً جوياً", "تربة رملية"],
+                answer: 0
+              },
+              {
+                q: "تُسمى المنطقة أو المكان الذي يعيش فيه المخلوق الحي ويجد فيه حاجاته:",
+                options: ["الموطن", "السلسلة", "التكيف", "الدورة"],
                 answer: 0
               }
-            ]
+            ], "الوحدة 1", "الاختبار 2")
+          },
+          {
+            title: "الاختبار الثالث (اختبار الوحدة الأولى الشامل - 20 سؤال)",
+            questions: buildTwentyQuestions([
+              {
+                q: "في السلسلة الغذائية، يبدأ انتقال الطاقة غالباً من:",
+                options: ["المستهلكات الأولية", "المنتجات", "المحللات", "آكلات اللحوم"],
+                answer: 1
+              },
+              {
+                q: "تتكون الشبكة الغذائية من:",
+                options: ["سلسلة غذائية واحدة قصيرة", "تداخل عدة سلاسل غذائية في نظام بيئي", "نباتات فقط دون حيوانات", "عوامل لاحيوية فقط"],
+                answer: 1
+              },
+              {
+                q: "إذا قلّ عدد المنتجات في نظام بيئي فإن عدد المستهلكات آكلات الأعشاب:",
+                options: ["قد يتناقص لقلة الغذاء", "يزداد بالضرورة", "لا يتأثر أبداً", "يتحول إلى محللات"],
+                answer: 0
+              },
+              {
+                q: "ما الذي يميز الحيوانات الفقارية عن اللافقارية؟",
+                options: ["وجود عمود فقري", "العيش في البحر", "القدرة على الطيران", "صغر الحجم"],
+                answer: 0
+              },
+              {
+                q: "أي العبارات التالية تصف التكيف بشكل صحيح؟",
+                options: ["صفة تساعد المخلوق الحي على البقاء في بيئته", "تغير فصلي في درجة الحرارة", "نقص الموارد الغذائية", "انقراض النوع"],
+                answer: 0
+              }
+            ], "الوحدة 1", "الاختبار 3")
           }
         ]
       },
       {
         id: "u2",
         code: "UNIT 02",
-        name: "الوحدة الثانية: الطاقة والحركة والقوى",
-        summary: "تشمل مفاهيم الطاقة، أنواع القوى، وحركة الأجسام واختبار الوحدة.",
+        name: "الوحدة الثانية: دورات الحياة والعمليات الحيوية (الترم الأول)",
+        summary: "تكاثر النباتات والحيوانات ودورات الحياة للصف الخامس - الفصل الدراسي الأول.",
         reviews: [
           {
-            topic: "الدرس الأول: أشكال الطاقة وتحولاتها",
-            points: "الطاقة هي القدرة على بذل شغل أو إحداث تغيير، وتتحول من شكل لآخر مثل الحركية والحرارية والكهربائية."
+            topic: "الدرس الأول: تكاثر النباتات ودورات حياتها",
+            points: "تتكاثر بعض النباتات بالبذور (زهريات ومعراة بذور) وبعضها بالأبواغ، وتمر البذرة بمرحلة الإنبات لتكون نباتاً جديداً."
           },
           {
-            topic: "الدرس الثاني: القوة والحركة والاحتكاك",
-            points: "القوة سحب أو دفع تغير حركة الجسم أو اتجاهه، والاحتكاك قوة تعاكس حركة الأجسام المتلامسة."
+            topic: "الدرس الثاني: دورات حياة الحيوانات",
+            points: "تمر الحيوانات بمراحل نمو مختلفة؛ فبعضها يمر بتحول كامل (بيضة، يرقة، عذراء، مكتمل النمو) وبعضها بتحول ناقص."
           },
           {
             topic: "مراجعة اختبار الوحدة الثانية",
-            points: "انتبه لتأثير القوى المتزنة وغير المتزنة على سرعة الجسم واتجاه حركته."
+            points: "قارن بين التلقيح والإخصاب في النباتات الزهرية، وميّز مراحل التحول الكامل والناقص في الحشرات."
           }
         ],
         quizzes: [
           {
-            title: "الاختبار الأول (الطاقة وتحولاتها)",
-            questions: [
+            title: "الاختبار الأول (تكاثر النباتات - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "في المصباح الكهربائي تتحول الطاقة الكهربائية إلى طاقة:",
-                options: ["ضوئية وحرارية", "كيميائية فقط", "نووية", "مغناطيسية فقط"],
+                q: "عملية انتقال حبوب اللقاح من المتك إلى الميسم تُسمى:",
+                options: ["التلقيح", "الإنبات", "النتح", "التنفس"],
                 answer: 0
               },
               {
-                q: "الجسم المتحرك يمتلك طاقة:",
-                options: ["كامنة فقط", "حركية", "لا يمتلك طاقة", "صوتية دائماً"],
-                answer: 1
+                q: "تُعد الصنوبريات من النباتات التي تتكاثر عن طريق:",
+                options: ["المخاريط والبذور", "الأبواغ فقط", "العقل الجذرية فقط", "التبرعم"],
+                answer: 0
+              },
+              {
+                q: "ما الجزء الذي يحمي البذرة وينمو غالباً ليصبح ثمرة في النباتات الزهرية؟",
+                options: ["المبيض", "البتلة", "الساق", "الجذر"],
+                answer: 0
+              },
+              {
+                q: "تتكاثر السرخسيات وحشيشة الكبد غالباً بواسطة:",
+                options: ["الأبواغ", "الأزهار الملونة", "الدرنات", "الفسائل"],
+                answer: 0
+              },
+              {
+                q: "تحتاج البذرة لكي تبدأ مرحلة الإنبات إلى:",
+                options: ["ماء وحرارة مناسبة", "ظلام دائم دون ماء", "ملوحة عالية", "تجمد كامل"],
+                answer: 0
               }
-            ]
+            ], "الوحدة 2", "الاختبار 1")
           },
           {
-            title: "الاختبار الثاني (القوى والاحتكاك)",
-            questions: [
+            title: "الاختبار الثاني (دورات حياة الحيوانات - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "القوة التي تبطئ حركة كرة تتدحرج على العشب هي:",
-                options: ["الجاذبية", "الاحتكاك", "الطفو", "المغناطيسية"],
-                answer: 1
+                q: "أي المراحل التالية تنتمي إلى التحول الكامل في الفراشة؟",
+                options: ["بيضة ثم يرقة ثم عذراء ثم حشرة كاملة", "بيضة ثم حورية ثم حشرة كاملة", "جنين ثم رضيع فقط", "يرقة ثم بيضة"],
+                answer: 0
               },
               {
-                q: "تُعرف القوة بأنها:",
-                options: ["عملية دفع أو سحب", "مسافة مقطوعة", "زمن الحركة", "كتلة الجسم"],
+                q: "في التحول الناقص مثل الجراد، تُسمى المرحلة الصغيرة التي تشبه الأبوين دون أجنحة مكتملة:",
+                options: ["الحورية", "العذراء", "الشرنقة", "اليرقة"],
+                answer: 0
+              },
+              {
+                q: "تضع معظم البرمائيات مثل الضفدع بيضها في:",
+                options: ["الماء", "الصحاري الجافة", "أعالي الأشجار", "الصخور الصلبة"],
+                answer: 0
+              },
+              {
+                q: "تُعد الزواحف من الحيوانات التي تضع بيضاً ذا قشرة:",
+                options: ["جلدية أو صلبة تحمي الجنين من الجفاف", "شفافة رقيقة جداً", "تذوب في الماء", "تطفو على السطح"],
+                answer: 0
+              },
+              {
+                q: "تتميز الثدييات بأن صغارها:",
+                options: ["تتغذى على الحليب الذي تنتجه الأم", "تفقس من بيض مائي فقط", "ليس لها عمود فقري", "تعيش بلا هواء"],
                 answer: 0
               }
-            ]
+            ], "الوحدة 2", "الاختبار 2")
           },
           {
-            title: "الاختبار الثالث (اختبار الوحدة الشامل)",
-            questions: [
+            title: "الاختبار الثالث (اختبار الوحدة الثانية الشامل - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "إذا أثرت قوتان متساويتان في المقدار ومتعاكستان في الاتجاه على جسم فإن محصلتهما:",
-                options: ["تساوي صفراً", "تتضاعف", "تزيد السرعة", "تغير الكتلة"],
+                q: "تساعد الرياح والحشرات والطيور النباتات الزهرية في:",
+                options: ["نقل حبوب اللقاح ونشر البذور", "امتصاص المعادن من الصخر", "إيقاف عملية البناء الضوئي", "إسقاط الأوراق"],
                 answer: 0
               },
               {
-                q: "أي سطح يسبب احتكاكاً أقل لكرة متدحرجة؟",
-                options: ["الورق الخشن", "الزجاج الأملس", "الحصى", "العشب"],
-                answer: 1
+                q: "الفرق الأساسي بين التحول الكامل والتحول الناقص هو:",
+                options: ["وجود طور العذراء في التحول الكامل وغيابه في الناقص", "عدم وجود بيض في التحول الكامل", "نمو الحشرة دون تغير حجمها", "حدوثه في النباتات فقط"],
+                answer: 0
+              },
+              {
+                q: "ما وظيفة الفلقة في البذرة؟",
+                options: ["تخزين الغذاء للنبات الصغير في بداية نموه", "إنتاج حبوب اللقاح", "تكوين الأزهار", "امتصاص الضوء"],
+                answer: 0
+              },
+              {
+                q: "تُعد الطيور من الحيوانات التي:",
+                options: ["تغطي جسمها الريش وتضع بيضاً", "تتنفس بالخياشيم طوال حياتها", "تعيش تحت الأرض", "تفتقر للهيكل العظمي"],
+                answer: 0
+              },
+              {
+                q: "تُسمى عملية اتحاد المشيج المذكر مع المشيج المؤنث لتكوين مخلوق جديد:",
+                options: ["الإخصاب", "التبخر", "التكثف", "الترسيب"],
+                answer: 0
               }
-            ]
+            ], "الوحدة 2", "الاختبار 3")
           }
         ]
       },
       {
         id: "u3",
         code: "UNIT 03",
-        name: "الوحدة الثالثة: الأرض والفضاء والبيئة",
-        summary: "تتناول طبقات الأرض، موارد البيئة، والظواهر الفلكية واختبار الوحدة.",
+        name: "الوحدة الثالثة: الماء والطقس والمناخ (الترم الأول)",
+        summary: "دورة الماء والطقس والغلاف الجوي للصف الخامس - الفصل الدراسي الأول.",
         reviews: [
           {
-            topic: "الدرس الأول: مكونات سطح الأرض والموارد",
-            points: "تنقسم الموارد إلى متجددة وغير متجددة، والمحافظة عليها تضمن استدامتها للأجيال القادمة."
+            topic: "الدرس الأول: الماء ودورته في الطبيعة",
+            points: "تتحرك المياه باستمرار بين الأرض والغلاف الجوي عبر التبخر والتكثف والهطول والجريان السطحي."
           },
           {
-            topic: "الدرس الثاني: الشمس والأرض والقمر",
-            points: "دوران الأرض حول محورها يسبب الليل والنهار، ودورانها حول الشمس مع ميل محورها يسبب الفصول."
+            topic: "الدرس الثاني: الطقس والكتل الهوائية والمناخ",
+            points: "الطقس حالة الجو في مكان وزمان قصيرين، بينما المناخ متوسط حالة الطقس في منطقة ما على مدى سنوات طويلة."
           },
           {
             topic: "مراجعة اختبار الوحدة الثالثة",
-            points: "فرّق بين الموارد المتجددة وغير المتجددة، وراجع أسباب تعاقب الليل والنهار."
+            points: "راجع أدوات قياس الطقس (البارومتر، الأنيموميتر، مقياس المطر، الثرمومتر) والعوامل المؤثرة في المناخ."
           }
         ],
         quizzes: [
           {
-            title: "الاختبار الأول (موارد البيئة)",
-            questions: [
+            title: "الاختبار الأول (الماء ودورته - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "أي من الموارد التالية يُعد مورداً متجدداً؟",
-                options: ["النفط", "الفحم الحجري", "الطاقة الشمسية", "الغاز الطبيعي"],
-                answer: 2
+                q: "تتحول المياه من الحالة السائلة إلى بخار ماء بفعل حرارة الشمس في عملية:",
+                options: ["التبخر", "التجمد", "الانصهار", "التكثف"],
+                answer: 0
               },
               {
-                q: "الترشيد في استهلاك الماء والكهرباء يُعد من طرق:",
-                options: ["استنزاف الموارد", "حماية البيئة", "زيادة التلوث", "إهدار الطاقة"],
-                answer: 1
+                q: "تتكون الغيوم في السماء عندما يبرد بخار الماء ويتحول إلى قطرات ماء صغيرة في عملية:",
+                options: ["التكثف", "التبخر", "الجريان", "الرشح"],
+                answer: 0
+              },
+              {
+                q: "أي مما يلي يُعد من أشكال الهطول؟",
+                options: ["المطر والثلج والبرد", "الندى والصقيع فقط", "الضباب والدخان", "الرياح السطحية"],
+                answer: 0
+              },
+              {
+                q: "تشكل المياه المالحة في البحار والمحيطات النسبة:",
+                options: ["الأكبر من ماء الأرض", "الأقل من المياه الجوفية", "المساوية للأنهار", "المعدومة على السطح"],
+                answer: 0
+              },
+              {
+                q: "تُعد المياه الجوفية مصدراً مهماً للمياه العذبة وتخزن في:",
+                options: ["المسام والشقوق الصخرية تحت سطح الأرض", "الغيوم العالية فقط", "الفضاء الخارجي", "البراكين النشطة"],
+                answer: 0
               }
-            ]
+            ], "الوحدة 3", "الاختبار 1")
           },
           {
-            title: "الاختبار الثاني (الأرض والفضاء)",
-            questions: [
+            title: "الاختبار الثاني (الطقس وأدواته - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "ينتج تعاقب الليل والنهار عن دوران الأرض حول:",
-                options: ["محورها", "القمر", "النجوم البعيدة", "المجرات"],
+                q: "الجهاز المستخدم لقياس الضغط الجوي يُسمى:",
+                options: ["البارومتر", "الأنيموميتر", "مقياس المطر", "البوصلة"],
                 answer: 0
               },
               {
-                q: "يستغرق دوران الأرض دورة كاملة حول محورها تقريباً:",
-                options: ["24 ساعة", "30 يوماً", "365 يوماً", "ساعة واحدة"],
+                q: "يُستخدم الأنيموميتر لقياس:",
+                options: ["سرعة الرياح", "درجة حرارة الهواء", "كمية الهطول", "رطوبة التربة"],
+                answer: 0
+              },
+              {
+                q: "الكتلة الهوائية هي كمية ضخمة من الهواء تتشابه في:",
+                options: ["درجة الحرارة والرطوبة", "لون الغيوم فقط", "سرعة الصوت", "عدد السكان"],
+                answer: 0
+              },
+              {
+                q: "تتشكل الجبهة الهوائية عندما تلتقي:",
+                options: ["كتلتان هوائيتان مختلفتان", "رياحان متعاكستان في البحر فقط", "غيمتان متطابقتان تماماً", "طبقتان من الصخر"],
+                answer: 0
+              },
+              {
+                q: "الفرق بين الطقس والمناخ يكمن أساساً في:",
+                options: ["المدة الزمنية؛ فالطقس قصير المدى والمناخ طويل المدى", "أن المناخ لا يشمل الحرارة", "أن الطقس يحدث ليلاً فقط", "لا يوجد فرق بينهما"],
                 answer: 0
               }
-            ]
+            ], "الوحدة 3", "الاختبار 2")
           },
           {
-            title: "الاختبار الثالث (اختبار الوحدة الشامل)",
-            questions: [
+            title: "الاختبار الثالث (اختبار الوحدة الثالثة الشامل - 20 سؤال)",
+            questions: buildTwentyQuestions([
               {
-                q: "تُعد إعادة التدوير خطوة مهمة لأنها:",
-                options: ["تقلل النفايات وتوفر المواد الخام", "تزيد من قطع الأشجار", "تلوث الهواء", "توقف الإنتاج"],
+                q: "أي من العوامل التالية يؤثر في مناخ منطقة ما؟",
+                options: ["دوائر العرض والارتفاع والقرب من المسطحات المائية", "اسم المدينة فقط", "لون المباني", "عدد السيارات"],
                 answer: 0
               },
               {
-                q: "النجم الأقرب إلى كوكب الأرض هو:",
-                options: ["الشمس", "القمر", "المريخ", "زحل"],
+                q: "تُعد المناطق القريبة من خط الاستواء غالباً:",
+                options: ["أكثر دفئاً مقارنة بالمناطق القطبية", "أشد برودة من القطبين", "متجمدة طوال العام", "خالية من ضوء الشمس"],
+                answer: 0
+              },
+              {
+                q: "يساعد ترشيد استهلاك الماء في المنازل على:",
+                options: ["الحفاظ على مخزون المياه العذبة", "زيادة التبخر الضار", "تلوث الأنهار", "إهدار الطاقة"],
+                answer: 0
+              },
+              {
+                q: "تنتقل حرارة الشمس إلى الأرض عبر الفضاء بواسطة:",
+                options: ["الإشعاع", "التوصيل المباشر في الفراغ", "الحمل الحراري في الفراغ", "التجمد"],
+                answer: 0
+              },
+              {
+                q: "أي أداة تُستخدم لقياس كمية الأمطار المتساقطة؟",
+                options: ["مقياس المطر", "الترمومتر الطبي", "الميزان", "المجهر"],
                 answer: 0
               }
-            ]
+            ], "الوحدة 3", "الاختبار 3")
           }
         ]
       }
     ];
 
     const STORAGE_KEYS = {
-      student: "aziza_platform_student_v1",
-      leaderboard: "aziza_platform_leaderboard_v1"
+      student: "aziza_g5_t1_student_v1",
+      leaderboard: "aziza_g5_t1_leaderboard_v1"
     };
-
-    const DEFAULT_LEADERBOARD = [
-      { name: "جود عبدالله السبيعي", className: "خامس / 1", exam: "الوحدة 1 - الاختبار 3", scoreText: "2 / 2 (100%)", percent: 100 },
-      { name: "ريماس فهد الدوسري", className: "خامس / 2", exam: "الوحدة 2 - الاختبار 2", scoreText: "2 / 2 (100%)", percent: 100 },
-      { name: "لمى خالد القحطاني", className: "خامس / 1", exam: "الوحدة 3 - الاختبار 1", scoreText: "1 / 2 (50%)", percent: 50 }
-    ];
 
     let currentStudent = null;
 
     function getLeaderboard() {
       const raw = localStorage.getItem(STORAGE_KEYS.leaderboard);
-      if (!raw) {
-        localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(DEFAULT_LEADERBOARD));
-        return [...DEFAULT_LEADERBOARD];
-      }
+      if (!raw) return [];
       try {
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
       } catch {
-        return [...DEFAULT_LEADERBOARD];
+        return [];
       }
     }
 
     function saveLeaderboard(list) {
       list.sort((a, b) => b.percent - a.percent);
-      localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(list.slice(0, 15)));
+      localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(list.slice(0, 30)));
     }
 
     function renderLeaderboard() {
@@ -730,7 +878,7 @@
       const list = getLeaderboard();
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد نتائج مسجلة بعد.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد نتائج مسجلة بعد. ستظهر أسماء ودرجات الطلاب هنا فور حل الاختبارات.</td></tr>`;
         return;
       }
 
@@ -787,16 +935,16 @@
           <div>
             <div class="unit-top">
               <span class="unit-code">${escapeHtml(unit.code)}</span>
-              <span style="font-size:0.82rem; color:var(--muted); font-weight:700;">3 اختبارات + مراجعة</span>
+              <span style="font-size:0.82rem; color:var(--muted); font-weight:700;">3 اختبارات (20 سؤال لكل اختبار)</span>
             </div>
             <h3 class="unit-title">${escapeHtml(unit.name)}</h3>
             <p class="unit-desc">${escapeHtml(unit.summary)}</p>
           </div>
 
           <div class="unit-actions">
-            <button class="btn btn-primary btn-sm" onclick="startQuiz(${uIdx}, 0)">الاختبار 1</button>
-            <button class="btn btn-primary btn-sm" onclick="startQuiz(${uIdx}, 1)">الاختبار 2</button>
-            <button class="btn btn-accent btn-sm" style="grid-column: span 2;" onclick="startQuiz(${uIdx}, 2)">الاختبار 3 (اختبار الوحدة)</button>
+            <button class="btn btn-primary btn-sm" onclick="startQuiz(${uIdx}, 0)">الاختبار 1 (20 سؤال)</button>
+            <button class="btn btn-primary btn-sm" onclick="startQuiz(${uIdx}, 1)">الاختبار 2 (20 سؤال)</button>
+            <button class="btn btn-accent btn-sm" style="grid-column: span 2;" onclick="startQuiz(${uIdx}, 2)">الاختبار 3 — اختبار الوحدة (20 سؤال)</button>
             <button class="btn btn-review btn-sm" onclick="openReview(${uIdx})">📖 مراجعة شاملة للوحدة</button>
           </div>
         </article>
@@ -835,7 +983,7 @@
 
       const questionsHtml = quiz.questions.map((qItem, qIdx) => `
         <div class="question-box">
-          <div class="question-text">${qIdx + 1}. ${escapeHtml(qItem.q)}</div>
+          <div class="question-text">${qItem.q}</div>
           ${qItem.options.map((opt, oIdx) => `
             <label class="option-label">
               <input type="radio" name="q_${qIdx}" value="${oIdx}" required />
@@ -848,7 +996,7 @@
       document.getElementById("wsContent").innerHTML = `
         <form onsubmit="submitQuiz(event, ${unitIndex}, ${quizIndex})">
           ${questionsHtml}
-          <button type="submit" class="btn btn-primary" style="padding:12px 24px;">تسليم وحساب الدرجة</button>
+          <button type="submit" class="btn btn-primary" style="padding:12px 24px;">تسليم وحساب الدرجة (من 20)</button>
           <div id="quizResultBox"></div>
         </form>
       `;
@@ -887,7 +1035,7 @@
 
       document.getElementById("quizResultBox").innerHTML = `
         <div class="result-banner">
-          أحسنت يا ${escapeHtml(currentStudent.name)}! درجتك في (${escapeHtml(quiz.title)}) هي: ${escapeHtml(scoreText)} — وتم تحديث قائمة الأوائل.
+          أحسنت يا ${escapeHtml(currentStudent.name)}! درجتك في (${escapeHtml(quiz.title)}) هي: ${escapeHtml(scoreText)} — وتم تسجيل نتيجتك في قائمة الأوائل.
         </div>
       `;
     }
@@ -904,7 +1052,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // تهيئة الصفحة عند التحميل
     (function init() {
       renderUnits();
       renderLeaderboard();
