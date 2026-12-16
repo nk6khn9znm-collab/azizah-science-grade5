@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة المعلم — أ. عزيزة العجلان (مادة العلوم للصف الخامس الابتدائي)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 76, 129, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .teacher-badge span.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .term-tag {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-outline {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 26px 20px 60px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .input, .select {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      min-width: 180px;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+
+    .hint-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: var(--primary-dark);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+
+    @media print {
+      header, .toolbar, .hint-box, .no-print { display: none !important; }
+      body { background: #fff; }
+      .panel, .stat-card { box-shadow: none; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="teacher-badge">
+          <span class="dot"></span>
+          <span>أ. عزيزة العجلان — مادة العلوم للصف الخامس الابتدائي</span>
+        </div>
+        <span class="term-tag">لوحة متابعة الدرجات • الفصل الأول</span>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+        <a class="btn btn-outline" href="index.html">صفحة الاختبارات</a>
+        <button class="btn btn-primary" onclick="window.print()">طباعة الدرجات</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">إجمالي المحاولات المسجلة</div>
+        <div class="stat-value" id="statAttempts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">عدد الطلاب المشاركين</div>
+        <div class="stat-value" id="statStudents">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">متوسط النسبة المئوية</div>
+        <div class="stat-value" id="statAvg">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">أعلى درجة</div>
+        <div class="stat-value" id="statTop">0%</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="searchName" class="input" placeholder="بحث باسم الطالب / الطالبة..." oninput="renderRecords()" />
+          <input type="text" id="searchClass" class="input" placeholder="تصفية بالفصل (مثال: خامس / 1)" oninput="renderRecords()" />
+          <select id="filterExam" class="select" onchange="renderRecords()">
+            <option value="">كل الاختبارات</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-accent" onclick="exportJson()">تصدير الدرجات</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            استيراد ملف
+            <input type="file" accept=".json" style="display:none;" onchange="importJson(event)" />
+          </label>
+          <button class="btn btn-danger" onclick="clearAllRecords()">حذف السجل</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم</th>
+              <th>الفصل</th>
+              <th>الاختبار</th>
+              <th>الدرجة</th>
+              <th>وقت الحل</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hint-box">
+        <strong>ملاحظة للمعلم:</strong> تعرض هذه الصفحة كل الدرجات المحفوظة في المتصفح تلقائياً. إذا أردت جمع درجات طلاب حلوا على أجهزة مختلفة، يمكنك استخدام زر <strong>تصدير الدرجات</strong> ثم <strong>استيراد ملف</strong> هنا لدمجها وعرضها في جدول واحد.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "aziza_sci_g5_t1_leaderboard_v3";
+
+    function loadRecords() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      try {
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords(arr) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+
+    function populateExamFilter(records) {
+      const select = document.getElementById("filterExam");
+      const currentVal = select.value;
+      const exams = [...new Set(records.map(r => r.exam).filter(Boolean))];
+      select.innerHTML = `<option value="">كل الاختبارات</option>` + exams.map(ex =>
+        `<option value="${escapeHtml(ex)}">${escapeHtml(ex)}</option>`
+      ).join("");
+      if (exams.includes(currentVal)) select.value = currentVal;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "---";
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "---";
+      return d.toLocaleString("ar-SA", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function updateStats(records) {
+      document.getElementById("statAttempts").textContent = records.length;
+      const uniqueNames = new Set(records.map(r => (r.name || "").trim()).filter(Boolean));
+      document.getElementById("statStudents").textContent = uniqueNames.size;
+
+      if (records.length === 0) {
+        document.getElementById("statAvg").textContent = "0%";
+        document.getElementById("statTop").textContent = "0%";
+        return;
+      }
+
+      const percents = records.map(r => Number(r.percent) || 0);
+      const avg = Math.round(percents.reduce((a, b) => a + b, 0) / percents.length);
+      const top = Math.max(...percents);
+      document.getElementById("statAvg").textContent = `${avg}%`;
+      document.getElementById("statTop").textContent = `${top}%`;
+    }
+
+    function renderRecords() {
+      const all = loadRecords();
+      populateExamFilter(all);
+      updateStats(all);
+
+      const qName = document.getElementById("searchName").value.trim().toLowerCase();
+      const qClass = document.getElementById("searchClass").value.trim().toLowerCase();
+      const qExam = document.getElementById("filterExam").value;
+
+      const filtered = all.filter(item => {
+        const matchName = !qName || (item.name || "").toLowerCase().includes(qName);
+        const matchClass = !qClass || (item.className || "").toLowerCase().includes(qClass);
+        const matchExam = !qExam || item.exam === qExam;
+        return matchName && matchClass && matchExam;
+      });
+
+      const tbody = document.getElementById("recordsBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد درجات مطابقة حالياً.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(item.name || "---")}</strong></td>
+          <td>${escapeHtml(item.className || "---")}</td>
+          <td>${escapeHtml(item.exam || "---")}</td>
+          <td><span class="score-pill">${escapeHtml(item.scoreText || (item.percent + "%"))}</span></td>
+          <td style="color:var(--muted); font-size:0.85rem;">${formatTime(item.timestamp)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportJson() {
+      const data = JSON.stringify(loadRecords(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "درجات-العلوم-خامس-فصل-اول.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result || "[]"));
+          if (!Array.isArray(imported)) return;
+          const merged = [...loadRecords(), ...imported];
+          saveRecords(merged);
+          renderRecords();
+        } catch {
+          // تجاهل الملف غير الصالح
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function clearAllRecords() {
+      saveRecords([]);
+      renderRecords();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderRecords();
+  </script>
+</body>
+</html>
